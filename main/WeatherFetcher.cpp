@@ -8,7 +8,7 @@ const char* weatherApiUrl = "https://data.weather.gov.hk/weatherAPI/opendata/wea
 
 WeatherInfo fetchWeather() {
   Serial.println("WeatherFetcher: Fetching weather...");
-  WeatherInfo result = {"--", "--"};
+  WeatherInfo result = {"--", "--", "--"};
 
   if (WiFi.status() == WL_CONNECTED) {
     WiFiClientSecure client;
@@ -27,6 +27,7 @@ WeatherInfo fetchWeather() {
       JsonObject forecast0 = filter["weatherForecast"][0].to<JsonObject>(); 
       forecast0["forecastMaxtemp"]["value"] = true;
       forecast0["forecastMintemp"]["value"] = true;
+      forecast0["generalSituation"] = true;
 
       // 解析 JSON
       DynamicJsonDocument doc(4096); // 根據實測大小調整
@@ -55,6 +56,19 @@ WeatherInfo fetchWeather() {
           } else {
             result.minTemp = "--";
           }
+          
+          // 取得天氣狀況描述
+          if (doc["generalSituation"].is<const char*>()) {
+            String situation = doc["generalSituation"].as<String>();
+            // 簡化描述，取前30個字符
+            if (situation.length() > 30) {
+              result.condition = situation.substring(0, 30) + "...";
+            } else {
+              result.condition = situation;
+            }
+          } else {
+            result.condition = "--";
+          }
         }
       }
     } else {
@@ -67,6 +81,7 @@ WeatherInfo fetchWeather() {
     result.maxTemp = "WiFi Error";
   }
 
-  Serial.printf("WeatherFetcher: Max: %s, Min: %s\n", result.maxTemp.c_str(), result.minTemp.c_str());
+  Serial.printf("WeatherFetcher: Max: %s, Min: %s, Condition: %s\n", 
+                result.maxTemp.c_str(), result.minTemp.c_str(), result.condition.c_str());
   return result;
 }

@@ -152,7 +152,7 @@ void showBusInfo(const String& route, const String& stopName, const String& disp
 }
 
 // 顯示天氣資訊
-void showWeatherInfo(const String& maxTemp, const String& minTemp) {
+void showWeatherInfo(const String& maxTemp, const String& minTemp, const String& condition) {
   clearDisplay();
 
   //文字：最高溫度 [maxTemp]
@@ -162,12 +162,17 @@ void showWeatherInfo(const String& maxTemp, const String& minTemp) {
   DrawChineseChar16x16(90, 190, chineseChar_14, 0xFFFF, 0x0000, 3);
   DrawString(90, 260, maxTemp.c_str(), 0xFFFF, 0x0000, 5.5);
 
-  //文字：最低溫度 [maxTemp]
+  //文字：最低溫度 [minTemp]
   DrawChineseChar16x16(30, 10, chineseChar_12, 0xFFFF, 0x0000, 3);
   DrawChineseChar16x16(30, 70, chineseChar_16, 0xFFFF, 0x0000, 3);
   DrawChineseChar16x16(30, 130, chineseChar_13, 0xFFFF, 0x0000, 3);
   DrawChineseChar16x16(30, 190, chineseChar_14, 0xFFFF, 0x0000, 3);
   DrawString(30, 260, minTemp.c_str(), 0xFFFF, 0x0000, 5.5);
+  
+  // 顯示天氣狀況描述 (在底部以較小字體顯示)
+  if (condition != "--" && condition != "") {
+    DrawString(30, 300, condition.c_str(), 0x07E0, 0x0000, 2);
+  }
 }
 
 // For Debug
