@@ -7,6 +7,7 @@
 struct WeatherInfo {
   String maxTemp;
   String minTemp;
+  String condition; // 天氣狀況描述
 };
 
 // 函式宣告：從天文台 API 擷取天氣資料

@@ -13,7 +13,7 @@ void clearDisplay();
 void simpleMsg(const String& displayText);
 void simpleMsg(const String& displayText1, const String& displayText2);
 void showBusInfo(const String& route, const String& stopName, const String& displayText, bool isFirst);
-void showWeatherInfo(const String& maxTemp, const String& minTemp);
+void showWeatherInfo(const String& maxTemp, const String& minTemp, const String& condition);
 void printPreferences();
 void rotationScreen180();
 

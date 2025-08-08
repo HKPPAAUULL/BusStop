@@ -56,7 +56,7 @@ unsigned long lastWeatherCycleTime = 0;
 bool weatherDisplayOn = true; // 控制顯示或清屏
 String lastDisplayedText = "";
 BusTimes currentTimes = {"--", "--"};
-WeatherInfo currentWeather = {"--", "--"};
+WeatherInfo currentWeather = {"--", "--", "--"};
 int displayStage = 0; // 0: 第一班, 1: 第二班, 2: 天氣
 
 void setup() {
@@ -179,9 +179,9 @@ void loop() {
             }
 
             if (weatherDisplayOn) {
-              String weatherText = currentWeather.maxTemp + "C / " + currentWeather.minTemp + "C";
+              String weatherText = currentWeather.maxTemp + "C / " + currentWeather.minTemp + "C / " + currentWeather.condition;
               if (weatherText != lastDisplayedText) {
-                showWeatherInfo(currentWeather.maxTemp, currentWeather.minTemp);
+                showWeatherInfo(currentWeather.maxTemp, currentWeather.minTemp, currentWeather.condition);
                 lastDisplayedText = weatherText;
               }
             }
@@ -198,9 +198,9 @@ void loop() {
           break;
         case 2: // 顯示天氣資訊（只有在 showWeather 為 true 且 showBus 也為 true 時才會執行）
           if (showWeather) {
-            String weatherText = currentWeather.maxTemp + "C / " + currentWeather.minTemp + "C";
+            String weatherText = currentWeather.maxTemp + "C / " + currentWeather.minTemp + "C / " + currentWeather.condition;
             if (weatherText != lastDisplayedText) {
-              showWeatherInfo(currentWeather.maxTemp, currentWeather.minTemp);
+              showWeatherInfo(currentWeather.maxTemp, currentWeather.minTemp, currentWeather.condition);
               lastDisplayedText = weatherText;
             }
           }
